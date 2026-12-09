@@ -23,7 +23,7 @@ test('counter button increments the count', async () => {
 })
 ```
 
-`vitest-browser-vue` also automatically injects `render` and `cleanup` methods on the `page`. Example:
+`vitest-browser-vue` also automatically injects a `render` method on the `page`. Example:
 
 ```ts
 // vitest.config.ts
@@ -44,6 +44,7 @@ export default defineConfig({
 
 ```ts
 import { page } from 'vitest/browser'
+import { expect, test } from 'vitest'
 
 test('counter button increments the count', async () => {
   const screen = await page.render(Component, {
@@ -52,7 +53,9 @@ test('counter button increments the count', async () => {
     }
   })
 
-  screen.cleanup()
+  await screen.getByRole('button', { name: 'Increment' }).click()
+
+  await expect.element(screen.getByText('Count is 2')).toBeVisible()
 })
 ```
 
