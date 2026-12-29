@@ -59,7 +59,7 @@ export async function render<T, C = T extends ((...args: any) => any) | (new (..
     baseElement: customBaseElement,
     ...mountOptions
   }: ComponentRenderOptions<C, P> = {},
-): Promise<RenderResult<P>> {
+): Promise<RenderResult<ComponentProps<C>>> {
   const baseElement = customBaseElement || customContainer || document.body
   const container = customContainer || baseElement.appendChild(document.createElement('div'))
 
@@ -83,7 +83,7 @@ export async function render<T, C = T extends ((...args: any) => any) | (new (..
 
   mountedWrappers.add(wrapper as any)
 
-  const renderResult: RenderResult<P> = {
+  const renderResult: RenderResult<ComponentProps<C>> = {
     container,
     baseElement,
     locator: page.elementLocator(container),
